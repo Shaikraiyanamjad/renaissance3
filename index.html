@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renaissance Meetings & Special Events</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #06369c;
+        }
+        
+        .brand-serif {
+            font-family: 'Cinzel', serif;
+        }
+
+        .submenu-transition {
+            transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+        }
+
+        /* PERMANENT FIX: Complete elimination of system selection highlight bars & block hover styles */
+        .main-menu-group button,
+        .main-menu-group button *,
+        .main-menu-group h2,
+        .main-menu-group h2::selection,
+        .main-menu-group button::selection,
+        .main-menu-group button:hover,
+        .main-menu-group button:focus,
+        .main-menu-group button:active {
+            background: transparent !important;
+            background-color: transparent !important;
+            -webkit-tap-highlight-color: transparent !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen relative overflow-hidden select-none flex flex-col justify-between p-6 md:py-12">
+
+    <div id="bg-overlay" class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out z-0 filter brightness-[0.45] contrast-[1.05] scale-100 opacity-0" 
+         style="background-image: url('');">
+    </div>
+
+    <div class="w-full max-w-7xl mx-auto px-4 md:px-8 relative z-10 flex flex-col justify-between min-h-[calc(100vh-6rem)] my-auto gap-12">
+
+        <header class="w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-8">
+            <div class="cursor-pointer group select-none" onclick="resetToHome()">
+                <span class="brand-serif text-2xl md:text-3xl font-normal tracking-[0.22em] block text-white transition-colors duration-300 group-hover:text-neutral-300 leading-none">RENAISSANCE</span>
+                <span class="brand-serif text-[7.5px] tracking-[0.34em] block text-neutral-300 group-hover:text-white transition-colors duration-300 mt-1.5 font-medium">MEETINGS & SPECIAL EVENTS</span>
+            </div>
+            
+            <nav class="flex items-center gap-8 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-300">
+                <span class="hover:text-white cursor-pointer transition-colors duration-300" onclick="showStaticPage('about')">About Us</span>
+                <span class="hover:text-white cursor-pointer transition-colors duration-300" onclick="showStaticPage('careers')">Careers</span>
+                <span class="hover:text-white cursor-pointer transition-colors duration-300" onclick="showStaticPage('contact')">Contact</span>
+            </nav>
+        </header>
+
+        <main class="grid grid-cols-12 gap-8 lg:gap-12 items-start py-4 w-full content-center my-auto">
+            
+            <div class="col-span-12 lg:col-span-5 space-y-6">
+                
+                <div class="main-menu-group">
+                    <button onclick="toggleAccordion('associations', this)" class="w-full text-left focus:outline-none py-1.5 cursor-pointer select-none">
+                        <h2 class="brand-serif text-xl md:text-2xl font-medium text-neutral-300 tracking-wide select-none">
+                            For Associations
+                        </h2>
+                    </button>
+                    <div id="panel-associations" class="submenu-transition max-height-0 opacity-0 overflow-hidden pl-1 mt-2 space-y-2 border-l border-white/20">
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Annual Meetings', './images/img1.jpeg')">
+                            Annual Meetings
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Conferences & Expos', './images/img2.jpg')">
+                            Conferences & Expos
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Sponsorship Sales', './images/img3.jpg')">
+                            Sponsorship Sales
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-menu-group">
+                    <button onclick="toggleAccordion('brands', this)" class="w-full text-left focus:outline-none py-1.5 cursor-pointer select-none">
+                        <h2 class="brand-serif text-xl md:text-2xl font-medium text-neutral-300 tracking-wide select-none">
+                            For Brands
+                        </h2>
+                    </button>
+                    <div id="panel-brands" class="submenu-transition max-height-0 opacity-0 overflow-hidden pl-1 mt-2 space-y-2 border-l border-white/20">
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Special Events', './images/img4.jpg')">
+                            Special Events
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Marketing Activations', './images/img5.jpg')">
+                            Marketing Activations
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Brand Experiences', './images/img6.png')">
+                            Brand Experiences
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-menu-group">
+                    <button onclick="toggleAccordion('hospitality', this)" class="w-full text-left focus:outline-none py-1.5 cursor-pointer select-none">
+                        <h2 class="brand-serif text-xl md:text-2xl font-medium text-neutral-300 tracking-wide select-none">
+                            For Hospitality
+                        </h2>
+                    </button>
+                    <div id="panel-hospitality" class="submenu-transition max-height-0 opacity-0 overflow-hidden pl-1 mt-2 space-y-2 border-l border-white/20">
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Hospitality Consulting', './images/img7.png')">
+                            Hospitality Consulting
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Venue Integration', './images/img8.png')">
+                            Venue Integration
+                        </div>
+                        <div class="text-neutral-300 hover:text-white font-medium text-xs cursor-pointer tracking-[0.15em] uppercase transition-colors py-1 pl-3" 
+                             onclick="loadLandingPage('Guest Experience Strategy', './images/img9.png')">
+                            Guest Experience
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-7 lg:pl-12 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0">
+                <div id="view-container" class="w-full max-w-xl transition-all duration-500">
+                    
+                    <div id="default-content" class="space-y-6">
+                        <h1 class="brand-serif text-2xl md:text-3xl font-light tracking-wide leading-relaxed text-neutral-100">
+                            Connecting people, emotions, and brands to <span class="text-white font-normal relative inline-block">unique experiences<span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/40"></span></span>.
+                        </h1>
+                        <p class="text-neutral-200 text-xs md:text-sm leading-loose font-light tracking-wide">
+                            At Renaissance Meetings & Special Events, we have been elevating brand experiences for more than 25 years. We seamlessly integrate target initiatives to deliver flawless results.
+                        </p>
+                    </div>
+
+                    <div id="static-content" class="hidden space-y-6">
+                        <h3 id="static-title" class="brand-serif text-2xl font-light tracking-wider text-white"></h3>
+                        <div class="w-8 h-[1px] bg-white/40"></div>
+                        <div id="static-body" class="text-neutral-200 text-xs md:text-sm leading-loose space-y-4 font-light tracking-wide"></div>
+                        
+                        <div id="contact-form-wrapper" class="hidden pt-4">
+                            <form class="space-y-5" onsubmit="event.preventDefault();">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="relative">
+                                        <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 focus:border-white/40 px-4 py-3 text-xs tracking-wide text-white placeholder-neutral-400 outline-none transition-all duration-300">
+                                    </div>
+                                    <div class="relative">
+                                        <input type="email" placeholder="Corporate Email" class="w-full bg-white/5 border border-white/10 focus:border-white/40 px-4 py-3 text-xs tracking-wide text-white placeholder-neutral-400 outline-none transition-all duration-300">
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <input type="text" placeholder="Organization / Campaign Initiative" class="w-full bg-white/5 border border-white/10 focus:border-white/40 px-4 py-3 text-xs tracking-wide text-white placeholder-neutral-400 outline-none transition-all duration-300">
+                                </div>
+                                <div class="relative">
+                                    <textarea placeholder="Tell us about your project milestones..." rows="4" class="w-full bg-white/5 border border-white/10 focus:border-white/40 px-4 py-3 text-xs tracking-wide text-white placeholder-neutral-400 outline-none transition-all duration-300 resize-none"></textarea>
+                                </div>
+                                <div>
+                                    <button class="border border-white/20 hover:border-white hover:bg-white hover:text-black text-white font-semibold text-[10px] tracking-[0.25em] uppercase px-8 py-3.5 transition-all duration-300 cursor-pointer w-full sm:w-auto">
+                                        Submit Request
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="landing-content" class="hidden space-y-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-white/60"></span>
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-neutral-300 font-bold block">Capabilities Focus</span>
+                        </div>
+                        <h2 id="landing-title" class="brand-serif text-4xl md:text-5xl font-light tracking-wide text-white leading-none">Title</h2>
+                        <p class="text-neutral-200 text-xs md:text-sm font-light leading-loose tracking-wide">
+                            We design end-to-end strategic touchpoints ensuring each campaign maximizes corporate visibility and heightens structural engagement metrics.
+                        </p>
+                        <div class="pt-4">
+                            <button class="border border-white/20 hover:border-white hover:bg-white hover:text-black text-white font-semibold text-[10px] tracking-[0.25em] uppercase px-8 py-3.5 transition-all duration-300 cursor-pointer">
+                                Initiate Partnership
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="w-full flex justify-between items-center border-t border-white/10 pt-6 text-[9px] uppercase tracking-[0.22em] text-neutral-400 font-bold">
+            <div>&copy; 2026 Renaissance Global</div>
+            <div class="flex gap-4">
+                <span>Portfolio Edition</span>
+                <span>•</span>
+                <span>All Rights Reserved</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleAccordion(key, element) {
+            const currentPanel = document.getElementById(`panel-${key}`);
+            const isOpened = !currentPanel.classList.contains('max-height-0');
+
+            document.querySelectorAll('.submenu-transition').forEach(panel => {
+                panel.style.maxHeight = "0px";
+                panel.classList.add('max-height-0', 'opacity-0');
+            });
+            
+            document.querySelectorAll('.main-menu-group h2').forEach(heading => {
+                heading.classList.replace('text-white', 'text-neutral-300');
+            });
+
+            if (!isOpened) {
+                element.querySelector('h2').classList.replace('text-neutral-300', 'text-white');
+                currentPanel.classList.remove('max-height-0', 'opacity-0');
+                currentPanel.style.maxHeight = currentPanel.scrollHeight + "px";
+            }
+        }
+
+        function loadLandingPage(title, bgImageUrl) {
+            const bg = document.getElementById('bg-overlay');
+            bg.style.backgroundImage = `url('${bgImageUrl}')`;
+            bg.classList.remove('opacity-0');
+            bg.classList.add('opacity-100');
+            
+            document.getElementById('default-content').classList.add('hidden');
+            document.getElementById('static-content').classList.add('hidden');
+            document.getElementById('contact-form-wrapper').classList.add('hidden');
+            
+            const landingView = document.getElementById('landing-content');
+            document.getElementById('landing-title').innerText = title;
+            landingView.classList.remove('hidden');
+        }
+
+        function resetToHome() {
+            const bg = document.getElementById('bg-overlay');
+            bg.classList.remove('opacity-100');
+            bg.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                if(bg.classList.contains('opacity-0')) {
+                    bg.style.backgroundImage = "url('')";
+                }
+            }, 1000);
+            
+            document.querySelectorAll('.submenu-transition').forEach(panel => {
+                panel.style.maxHeight = "0px";
+                panel.classList.add('max-height-0', 'opacity-0');
+            });
+            document.querySelectorAll('.main-menu-group h2').forEach(heading => {
+                heading.classList.replace('text-white', 'text-neutral-300');
+            });
+
+            document.getElementById('landing-content').classList.add('hidden');
+            document.getElementById('static-content').classList.add('hidden');
+            document.getElementById('contact-form-wrapper').classList.add('hidden');
+            document.getElementById('default-content').classList.remove('hidden');
+        }
+
+        function showStaticPage(viewKey) {
+            const bg = document.getElementById('bg-overlay');
+            bg.classList.remove('opacity-100');
+            bg.classList.add('opacity-0');
+            bg.style.backgroundImage = "url('')";
+
+            document.getElementById('default-content').classList.add('hidden');
+            document.getElementById('landing-content').classList.add('hidden');
+            
+            const titleTarget = document.getElementById('static-title');
+            const bodyTarget = document.getElementById('static-body');
+            const staticView = document.getElementById('static-content');
+            const formWrapper = document.getElementById('contact-form-wrapper');
+
+            formWrapper.classList.add('hidden');
+
+            if(viewKey === 'about') {
+                titleTarget.innerText = "25 Years of Excellence";
+                bodyTarget.innerHTML = "<p>What makes Renaissance Meetings & Special Events different is our ability to design corporate events that directly target brand growth.</p><p>We go far beyond standard logistics. We act as strategic consultative partners assisting across corporate portfolios to heighten guest experiences.</p>";
+            } else if(viewKey === 'careers') {
+                titleTarget.innerText = "Join Our Network";
+                bodyTarget.innerHTML = "<p>We are seeking professional coordinators, hospitality managers, and branding specialists ready to pioneer elite event architectural concepts globally.</p>";
+            } else if(viewKey === 'contact') {
+                titleTarget.innerText = "Connect with Us";
+                bodyTarget.innerHTML = "<p class='text-neutral-200'>Let's speak about your next campaign initiative.</p><p class='font-medium text-white tracking-wide mt-2 text-sm'>Email: info@renaissanceevents.com</p>";
+                formWrapper.classList.remove('hidden');
+            }
+            staticView.classList.remove('hidden');
+        }
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navigationBar = document.querySelector('nav');
+            if (navigationBar) {
+                const themeToggler = document.createElement('span');
+                themeToggler.className = 'hover:text-white cursor-pointer transition-all duration-300 flex items-center justify-center p-1 border border-neutral-300/30 hover:border-white rounded-full ml-2 w-6 h-6';
+                themeToggler.id = 'theme-change-trigger';
+                themeToggler.setAttribute('title', 'Change Interface Contrast');
+                
+                themeToggler.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 transition-transform duration-500 ease-out transform">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a10 10 0 0 1 0 20Z" fill="currentColor"></path>
+                    </svg>
+                `;
+                navigationBar.appendChild(themeToggler);
+                
+                const globalThemeEngineStyles = document.createElement('style');
+                globalThemeEngineStyles.innerHTML = `
+                    body.theme-swapped-active {
+                        background-color: #ffffff !important;
+                        color: #06369c !important;
+                    }
+                    body.theme-swapped-active .text-white,
+                    body.theme-swapped-active .brand-serif,
+                    body.theme-swapped-active h1,
+                    body.theme-swapped-active h2,
+                    body.theme-swapped-active h3,
+                    body.theme-swapped-active nav span:hover {
+                        color: #06369c !important;
+                    }
+                    body.theme-swapped-active .text-neutral-100,
+                    body.theme-swapped-active .text-neutral-200,
+                    body.theme-swapped-active .text-neutral-300,
+                    body.theme-swapped-active .text-neutral-400,
+                    body.theme-swapped-active nav span,
+                    body.theme-swapped-active footer div {
+                        color: rgba(6, 54, 156, 0.75) !important;
+                    }
+                    body.theme-swapped-active header,
+                    body.theme-swapped-active footer,
+                    body.theme-swapped-active main > div,
+                    body.theme-swapped-active .border-white\\/10,
+                    body.theme-swapped-active .border-white\\/20,
+                    body.theme-swapped-active .main-menu-group div {
+                        border-color: rgba(6, 54, 156, 0.2) !important;
+                    }
+                    body.theme-swapped-active #theme-change-trigger {
+                        border-color: rgba(6, 54, 156, 0.3) !important;
+                        color: #06369c !important;
+                        display: flex !important;
+                    }
+                    body.theme-swapped-active #theme-change-trigger:hover {
+                        border-color: #06369c !important;
+                        background-color: rgba(6, 54, 156, 0.05) !important;
+                    }
+                    body.theme-swapped-active #theme-change-trigger svg {
+                        transform: rotate(180deg);
+                    }
+                    body.theme-swapped-active input, 
+                    body.theme-swapped-active textarea {
+                        background-color: rgba(6, 54, 156, 0.03) !important;
+                        border-color: rgba(6, 54, 156, 0.2) !important;
+                        color: #06369c !important;
+                    }
+                    body.theme-swapped-active input::placeholder, 
+                    body.theme-swapped-active textarea::placeholder {
+                        color: rgba(6, 54, 156, 0.45) !important;
+                    }
+                    body.theme-swapped-active button.border-white\\/20,
+                    body.theme-swapped-active #static-content button {
+                        border-color: rgba(6, 54, 156, 0.4) !important;
+                        color: #06369c !important;
+                    }
+                    body.theme-swapped-active main span.absolute {
+                        background-color: rgba(6, 54, 156, 0.4) !important;
+                    }
+
+                    body.lock-original-colors {
+                        background-color: #06369c !important;
+                        color: #ffffff !important;
+                    }
+                    body.lock-original-colors .text-white,
+                    body.lock-original-colors .brand-serif,
+                    body.lock-original-colors h1,
+                    body.lock-original-colors h2,
+                    body.lock-original-colors h3,
+                    body.lock-original-colors nav span:hover {
+                        color: #ffffff !important;
+                    }
+                    body.lock-original-colors .text-neutral-100 { color: #f5f5f5 !important; }
+                    body.lock-original-colors .text-neutral-200 { color: #e5e5e5 !important; }
+                    body.lock-original-colors .text-neutral-300 { color: #d4d4d4 !important; }
+                    body.lock-original-colors .text-neutral-400 { color: #a3a3a3 !important; }
+                    body.lock-original-colors nav span { color: #d4d4d4 !important; }
+                    body.lock-original-colors footer div { color: #a3a3a3 !important; }
+                    body.lock-original-colors header,
+                    body.lock-original-colors footer,
+                    body.lock-original-colors main > div,
+                    body.lock-original-colors .border-white\\/10,
+                    body.lock-original-colors .border-white\\/20,
+                    body.lock-original-colors .main-menu-group div {
+                        border-color: rgba(255, 255, 255, 0.1) !important;
+                    }
+                    body.lock-original-colors button {
+                        border-color: rgba(255, 255, 255, 0.2) !important;
+                        color: #ffffff !important;
+                    }
+                    body.lock-original-colors main span.absolute {
+                        background-color: rgba(255, 255, 255, 0.4) !important;
+                    }
+                    
+                    body.lock-original-colors #theme-change-trigger {
+                        display: none !important;
+                    }
+                `;
+                document.head.appendChild(globalThemeEngineStyles);
+
+                let isSystemSwapped = false;
+
+                themeToggler.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isSystemSwapped = !isSystemSwapped;
+                    document.body.classList.toggle('theme-swapped-active', isSystemSwapped);
+                });
+
+                const baselineLoadLandingPage = window.loadLandingPage;
+                window.loadLandingPage = function(title, bgImageUrl) {
+                    baselineLoadLandingPage(title, bgImageUrl);
+                    document.body.classList.add('lock-original-colors');
+                };
+
+                const baselineResetToHome = window.resetToHome;
+                window.resetToHome = function() {
+                    baselineResetToHome();
+                    document.body.classList.remove('lock-original-colors');
+                };
+
+                const baselineShowStaticPage = window.showStaticPage;
+                window.showStaticPage = function(viewKey) {
+                    baselineShowStaticPage(viewKey);
+                    document.body.classList.remove('lock-original-colors');
+                };
+            }
+        });
+    </script>
+</body>
+</html>
